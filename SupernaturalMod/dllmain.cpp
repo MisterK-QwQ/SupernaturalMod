@@ -97,7 +97,6 @@ BOOL APIENTRY DllMain(HMODULE hModule, DWORD  ul_reason_for_call, LPVOID lpReser
 		break;
 	case DLL_PROCESS_DETACH:
 		gFeatureManager->shutdown();
-
 		IL2CPP::Callback::Uninitialize();
 		Hooks::Restore();
 		LOGF(INFO, "Exit.");

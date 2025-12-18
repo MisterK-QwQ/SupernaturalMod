@@ -1,11 +1,13 @@
 #pragma once
 #include "../SDK/Player.h"
 #include <shared_mutex>
+//#include <concurrentqueue/concurrentqueue.h>
 
 class GameData
 {
 public:
 	
+//	moodycamel::ConcurrentQueue<std::function<void()>> g_mainThreadQueue;
 
 	HMODULE hModule;
 	void* gameObject;

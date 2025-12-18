@@ -233,6 +233,7 @@
     <ClInclude Include="Utils\HMath.h" />
     <ClInclude Include="Utils\importer.h" />
     <ClInclude Include="Utils\Json.hpp" />
+    <ClInclude Include="Utils\TimerUtil.h" />
     <ClInclude Include="Utils\Utils.h" />
     <ClInclude Include="Utils\xorstr.h" />
   </ItemGroup>
@@ -260,6 +261,7 @@
     <ClCompile Include="Features\Render\Render.cpp" />
     <ClCompile Include="SDK\Player.cpp" />
     <ClCompile Include="Utils\easylogging++.cc" />
+    <ClCompile Include="Utils\TimerUtil.cpp" />
     <ClCompile Include="Utils\Utils.cpp" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />

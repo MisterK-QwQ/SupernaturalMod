@@ -82,7 +82,7 @@ DWORD WINAPI start(LPVOID lpParam){
 	Hooks::Enable();
 
 	IL2CPP::Callback::Initialize();
-	IL2CPP::Callback::OnLateUpdate::Add(Hooks::UpdateFunction);
+	IL2CPP::Callback::OnUpdate::Add(Hooks::UpdateFunction);
 
 	return TRUE;
 }

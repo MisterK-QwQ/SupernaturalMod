@@ -3,15 +3,10 @@
 #include "../Module.hpp"
 #include "../../FeatureManager.hpp"
 #include "../../Events/UpdataEvent.h"
+#include "../Memory/GameData.h"
 
 class ESP : public ModuleBase<ESP> {
 public:
-	struct Espbuf {
-		Unity::Vector3& Pos;
-		Unity::Vector3& screenPos;
-		std::string Name;
-	};
-	std::vector<Espbuf> gGameObject;
 
 	ColorSetting TreasurechestsColor = ColorSetting("Treasurechests", "color",0,1,0,1);
 	ColorSetting NPCColor = ColorSetting("NPC", "color",1,0,0,1);

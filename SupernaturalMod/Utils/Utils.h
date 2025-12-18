@@ -24,6 +24,7 @@
 #include "easylogging++.h"
 #include "xorstr.h"
 #define LOGF(level, fmt, ...) LOG(level) << std::format(fmt, ##__VA_ARGS__)
+#include "TimerUtil.h"
 
 struct Vec3i;
 

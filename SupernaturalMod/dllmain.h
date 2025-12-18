@@ -26,5 +26,4 @@
 //#pragma comment(lib,"lib\\asmtk.lib")
 //#endif
 
-
 #pragma comment(lib,"lib\\MinHook.x64.lib")

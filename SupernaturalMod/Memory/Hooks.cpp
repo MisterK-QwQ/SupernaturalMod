@@ -57,40 +57,19 @@ BOOL _stdcall Hooks::hkSwapBuffers(HDC hDc){
 
 
 void Hooks::UpdateFunction(){
-    Unity::il2cppArray<Unity::CGameObject*>* m_pGameObjects = Unity::Object::FindObjectsOfType<Unity::CGameObject>("UnityEngine.GameObject");
-    if (!m_pGameObjects) {
-        return;
-    }
-    //std::unordered_map<uint64_t, std::string> tempMap;
-    for (uintptr_t u = 0U; u < m_pGameObjects->m_uMaxLength; ++u) {
-        Unity::CGameObject* m_pGameObject = m_pGameObjects->At(u);
-        if (!m_pGameObject || !m_pGameObject->GetActive()) continue;
-        //std::string objName = m_pGameObject->GetName()->ToString();
-        //uint64_t objAddr = reinterpret_cast<uint64_t>(m_pGameObject);
-        //tempMap[objAddr] = objName;
-		auto holder = nes::make_holder<UpdataEvent>(m_pGameObject);
-		gFeatureManager->mDispatcher->trigger(holder);
-    }
-    static bool init = false;
-    if (!init) {
-        for (uintptr_t u = 0U; u < m_pGameObjects->m_uMaxLength; ++u) {
-            Unity::CGameObject* m_pGameObject = m_pGameObjects->At(u);
-            if (!m_pGameObject || !m_pGameObject->GetActive()) continue;
-            auto allComponents = Unity::Helper::GetComponentClass(m_pGameObject);
-            for (auto& Components : allComponents) {
-                LOGF(INFO, "{}->{:x}({})->{:x} : {}.{}"
-                    ,m_pGameObject->GetName()->ToString().c_str()
-                    ,(uint64_t)m_pGameObject
-                    , Components.name.c_str()
-                    , (uint64_t)Components.component
-                    , Components.namespaceName.c_str()
-                    , Components.className.c_str());
-            }
+    //std::function<void()> task;
+    //while (Game.g_mainThreadQueue.try_dequeue(task)) {
+    //    task();
+    //}
+
+    auto holder = nes::make_holder<UpdataEvent>();
+    gFeatureManager->mDispatcher->trigger(holder);
+    for (auto& mod : gFeatureManager->mModuleManager->getModules()) {
+        if (mod->mEnabled) {
+            mod->onEnable();
         }
-        init = true;
+        else {
+            mod->onDisable();
+        }
     }
-
-
-    //std::unique_lock<std::shared_mutex> lock(Game.gGameObjectAddrMapMutex);
-    //Game.gGameObjectAddrMap.swap(tempMap);
 }
